@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Notícias Positivas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #e0f2fe; }
+        .btn-refresh { transition: transform 0.3s, box-shadow 0.3s; }
+        .btn-refresh:active { transform: scale(0.95); box-shadow: none; }
+    </style>
+</head>
+<body class="p-4 sm:p-8 flex items-center justify-center min-h-screen">
+    <div id="app" class="w-full max-w-xl mx-auto bg-white rounded-2xl shadow-2xl p-6 md:p-10 text-center">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-sky-700 mb-2">☀️ Notícias do Bem</h1>
+        <p class="text-center text-gray-600 mb-8">Um antídoto contra a negatividade: foque no progresso e na bondade.</p>
+
+        <!-- Display da Notícia -->
+        <div class="p-8 bg-sky-50 border-4 border-sky-300 rounded-xl shadow-inner min-h-[250px] flex flex-col justify-center">
+            <h2 id="newsTitle" class="text-2xl font-bold text-sky-800 mb-4">Clique para ver uma boa notícia!</h2>
+            <p id="newsBody" class="text-gray-700 italic">O mundo está cheio de pessoas boas fazendo coisas incríveis.</p>
+        </div>
+
+        <!-- Botão de Ação -->
+        <button id="refreshBtn" class="btn-refresh bg-sky-500 text-white font-bold py-3 px-6 rounded-full mt-8 hover:bg-sky-600 shadow-lg shadow-sky-300/50">
+            Ver Próxima Notícia Positiva ✨
+        </button>
+        
+        <p class="text-xs text-gray-400 mt-6">Dados simulados para inspiração.</p>
+    </div>
+
+    <script>
+        const positiveNews = [
+            { title: "Quebra de Recorde", body: "A camada de ozônio está se recuperando e deve se restaurar completamente na maior parte do mundo nas próximas quatro décadas, segundo a ONU." },
+            { title: "Inovação Médica", body: "Cientistas desenvolvem uma nova vacina que mostrou 90% de eficácia contra a malária em testes clínicos, potencialmente salvando milhões de vidas." },
+            { title: "Ajuda Animal", body: "Um raro rinoceronte branco-do-norte nasceu através de fertilização in vitro, um avanço crítico para salvar a espécie da extinção." },
+            { title: "Energia Limpa", body: "Pela primeira vez na história, painéis solares e turbinas eólicas geraram mais eletricidade do que o carvão em toda a União Europeia." },
+            { title: "Combate à Pobreza", body: "A taxa global de pobreza extrema (pessoas vivendo com menos de US$ 2,15 por dia) caiu para menos de 10%, o menor nível histórico." },
+            { title: "Educação Acessível", body: "Um projeto global distribuiu mais de 50 milhões de livros didáticos digitais de código aberto para escolas em países em desenvolvimento." }
+        ];
+
+        const newsTitleEl = document.getElementById('newsTitle');
+        const newsBodyEl = document.getElementById('newsBody');
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        let lastIndex = -1;
+
+        function displayRandomNews() {
+            let newIndex;
+            // Garante que a mesma notícia não seja exibida duas vezes seguidas
+            do {
+                newIndex = Math.floor(Math.random() * positiveNews.length);
+            } while (newIndex === lastIndex && positiveNews.length > 1);
+            
+            lastIndex = newIndex;
+
+            const news = positiveNews[newIndex];
+            
+            newsTitleEl.textContent = news.title;
+            newsBodyEl.textContent = news.body;
+        }
+
+        refreshBtn.addEventListener('click', displayRandomNews);
+        
+        // Inicializa com uma notícia ao carregar
+        document.addEventListener('DOMContentLoaded', displayRandomNews);
+    </script>
+</body>
+</html>
